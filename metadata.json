@@ -1,0 +1,6 @@
+{
+  "name": "Chamada de Classe",
+  "description": "Sistema de chamada escolar para controle de presença, faltas e estatísticas de alunos.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

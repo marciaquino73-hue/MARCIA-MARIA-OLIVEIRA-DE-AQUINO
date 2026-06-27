@@ -1,0 +1,37 @@
+{
+  "entities": {
+    "student": {
+      "title": "Student",
+      "description": "Information about a student",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique identifier of the student" },
+        "name": { "type": "string", "description": "Full name of the student" },
+        "rollNumber": { "type": "integer", "description": "Roll call list position" },
+        "active": { "type": "boolean", "description": "Is the student active in the class" },
+        "status": { "type": "string", "description": "Current enrollment status", "enum": ["active", "transferred", "canceled", "reallocated"] }
+      },
+      "required": ["id", "name", "rollNumber", "active", "status"]
+    },
+    "attendance": {
+      "title": "Attendance",
+      "description": "Daily attendance mapping for the classroom",
+      "type": "object",
+      "properties": {
+        "date": { "type": "string", "description": "ISO date string" },
+        "records": { "type": "object", "description": "Map of student ID to attendance status" }
+      },
+      "required": ["date", "records"]
+    }
+  },
+  "firestore": {
+    "users/{userId}/students/{studentId}": {
+      "schema": { "$ref": "#/entities/student" },
+      "description": "Records of classroom students for a specific user"
+    },
+    "users/{userId}/attendance/{dateId}": {
+      "schema": { "$ref": "#/entities/attendance" },
+      "description": "Daily records of student attendance for a specific user"
+    }
+  }
+}

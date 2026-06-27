@@ -1,0 +1,88 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // 1. Global Safety Net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // 2. Hardened global helpers
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+    
+    function incoming() {
+      return request.resource.data;
+    }
+    
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    // 3. Entity Validation Blueprints
+    function isValidStudent(data) {
+      return data.keys().hasAll(['id', 'name', 'rollNumber', 'active', 'status'])
+        && data.keys().size() == 5
+        && data.id is string && data.id.size() <= 128
+        && data.name is string && data.name.size() <= 200 && data.name.size() > 0
+        && data.rollNumber is int
+        && data.active is bool
+        && data.status is string && (data.status == 'active' || data.status == 'transferred' || data.status == 'canceled' || data.status == 'reallocated');
+    }
+
+    function isValidAttendance(data) {
+      return data.keys().hasAll(['date', 'records'])
+        && data.keys().size() == 2
+        && data.date is string && data.date.size() <= 30
+        && data.records is map;
+    }
+
+    // 4. User Document and Subcollections
+    match /users/{userId} {
+      allow read, write: if isOwner(userId);
+
+      match /students/{studentId} {
+        allow read, list: if isOwner(userId);
+        
+        allow create: if isOwner(userId)
+          && isValidId(studentId) 
+          && incoming().id == studentId 
+          && isValidStudent(incoming());
+          
+        allow update: if isOwner(userId)
+          && isValidId(studentId) 
+          && incoming().id == studentId 
+          && isValidStudent(incoming());
+          
+        allow delete: if isOwner(userId)
+          && isValidId(studentId);
+      }
+
+      match /attendance/{dateId} {
+        allow read, list: if isOwner(userId);
+        
+        allow create: if isOwner(userId)
+          && isValidId(dateId) 
+          && incoming().date == dateId 
+          && isValidAttendance(incoming());
+          
+        allow update: if isOwner(userId)
+          && isValidId(dateId) 
+          && incoming().date == dateId 
+          && isValidAttendance(incoming());
+          
+        allow delete: if isOwner(userId)
+          && isValidId(dateId);
+      }
+    }
+  }
+}

@@ -1,0 +1,52 @@
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.5
+ */
+
+import { Student } from './types';
+
+export const INITIAL_STUDENTS: Student[] = [
+  { id: 'stud-1', name: 'Ana Julia Ferreira Perez', rollNumber: 1, active: true, status: 'active' },
+  { id: 'stud-2', name: 'Ana Vitória Araujo', rollNumber: 2, active: false, status: 'transferred' },
+  { id: 'stud-3', name: 'Brenda Ferreira da Silva', rollNumber: 3, active: true, status: 'active' },
+  { id: 'stud-4', name: 'Caio da Silva Delalibera', rollNumber: 4, active: true, status: 'active' },
+  { id: 'stud-5', name: 'Demily Luana Marques da Silva', rollNumber: 5, active: true, status: 'active' },
+  { id: 'stud-6', name: 'Eduardo Rodrigues Zampieri de Oliveira', rollNumber: 6, active: true, status: 'active' },
+  { id: 'stud-7', name: 'Elton Ronei de Souza Júnior', rollNumber: 7, active: true, status: 'active' },
+  { id: 'stud-8', name: 'Felipe Gonçales de Almeida (MC-04/03/2026)', rollNumber: 8, active: false, status: 'canceled' },
+  { id: 'stud-9', name: 'Gerson Otavio da Silva Santos', rollNumber: 9, active: true, status: 'active' },
+  { id: 'stud-10', name: 'Gustavo Henrique Fernandes Rodrigues', rollNumber: 10, active: false, status: 'transferred' },
+  { id: 'stud-11', name: 'Jéssica Ribeiro Faria', rollNumber: 11, active: true, status: 'active' },
+  { id: 'stud-12', name: 'Julia Camargo do Nascimento', rollNumber: 12, active: true, status: 'active' },
+  { id: 'stud-13', name: 'Karine Ventura de Souza', rollNumber: 13, active: true, status: 'active' },
+  { id: 'stud-14', name: 'Letícia Castro Alves de Araujo', rollNumber: 14, active: false, status: 'transferred' },
+  { id: 'stud-15', name: 'Lucas Santander Roque', rollNumber: 15, active: true, status: 'active' },
+  { id: 'stud-16', name: 'Marcos Felipe da Silva Gomes', rollNumber: 16, active: true, status: 'active' },
+  { id: 'stud-17', name: 'Matheus Felipe Araújo Lopes', rollNumber: 17, active: true, status: 'active' },
+  { id: 'stud-18', name: 'Matheus Fróes Albres', rollNumber: 18, active: false, status: 'transferred' },
+  { id: 'stud-19', name: 'Messias Junior Fidelis Bento', rollNumber: 19, active: true, status: 'active' },
+  { id: 'stud-20', name: 'Michael Renan Lipú Andrade', rollNumber: 20, active: false, status: 'reallocated' },
+  { id: 'stud-21', name: 'Murilo dos Santos Moraes', rollNumber: 21, active: true, status: 'active' },
+  { id: 'stud-22', name: 'Pablo Alberto Vargas Rodrigues', rollNumber: 22, active: true, status: 'active' },
+  { id: 'stud-23', name: 'Pedro Henrique Bibiano Januário', rollNumber: 23, active: true, status: 'active' },
+  { id: 'stud-24', name: 'Pedro Henrique Lima Camargo', rollNumber: 24, active: true, status: 'active' },
+  { id: 'stud-25', name: 'Pedro Ricardo Marques Farias', rollNumber: 25, active: true, status: 'active' },
+  { id: 'stud-26', name: 'Samuel Lima da Silva', rollNumber: 26, active: false, status: 'reallocated' },
+  { id: 'stud-27', name: 'Silvio Gauto Ferreira', rollNumber: 27, active: true, status: 'active' },
+  { id: 'stud-28', name: 'Stella Nataly Lopes Elesbão', rollNumber: 28, active: true, status: 'active' },
+  { id: 'stud-29', name: 'Thiago Lima Farina', rollNumber: 29, active: true, status: 'active' },
+  { id: 'stud-30', name: 'Tiago Luiz Nascimento Argolo de Oliveira', rollNumber: 30, active: true, status: 'active' },
+  { id: 'stud-31', name: 'Vinícius Cebalho dos Santos', rollNumber: 31, active: false, status: 'transferred' },
+  { id: 'stud-32', name: 'Vitor Nascimento Andrade', rollNumber: 32, active: true, status: 'active' },
+  { id: 'stud-33', name: 'Izabella Centurion Matos da Silva', rollNumber: 33, active: true, status: 'active' },
+  { id: 'stud-34', name: 'João Vitor Pereira de Araujo', rollNumber: 34, active: true, status: 'active' },
+  { id: 'stud-35', name: 'Samuel Lima Garcia', rollNumber: 35, active: true, status: 'active' },
+  { id: 'stud-36', name: 'Emanuelly dos Santos Jesus de Oliveira', rollNumber: 36, active: false, status: 'transferred' },
+  { id: 'stud-37', name: 'Ana Clara Centurião Escobar', rollNumber: 37, active: true, status: 'active' },
+  { id: 'stud-38', name: 'Luan Lucas Ortiz Rondoura', rollNumber: 38, active: true, status: 'active' },
+  { id: 'stud-39', name: 'Leonardo do Nascimento Cruz', rollNumber: 39, active: true, status: 'active' },
+  { id: 'stud-40', name: 'Anabely Guimarães Ferreira Colman', rollNumber: 40, active: true, status: 'active' },
+  { id: 'stud-41', name: 'Alice de Souza Machado', rollNumber: 41, active: true, status: 'active' },
+  { id: 'stud-42', name: 'Matheus Henrique Alves Gutierrez', rollNumber: 42, active: false, status: 'transferred' },
+  { id: 'stud-43', name: 'Henrique Gabriel Martinelli Alves', rollNumber: 43, active: true, status: 'active' },
+];
